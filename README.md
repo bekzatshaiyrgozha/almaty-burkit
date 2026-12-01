@@ -56,28 +56,55 @@ npm install
 npm run dev
 ```
 
-## My exact prompts
+## Prompts
 
-The project was made in a dialogue. These are my messages about it, word for word and in order (the idea of an Almaty
-sound map was number 9 in a list suggested by the AI, the eagle game was its answer to "something other than a tune").
+### Consolidated prompt
 
-1. > не дейді, бұл жаңа задача ше *(with a screenshot of this assignment)*
-2. > Бізде дзайн стиль штрифтар бар сапалайн және жүз қырықтың. Ал сайтқа идеяны ойластыру креек деп ойлаймын ше
-3. > Идеялар ұсыншы маған тізімін
-4. > алматы туралы не сайт ол
-5. > визуалын көрсете аласың ба
-6. > үш тілде істе окей
-7. > шынайы ете түсу керек деп ойлаймын
-8. > три д қылып
-9. > Әуеннен де басқа қызық зат қосу керек секілді ше
-10. > Иә, толық жаса
-11. > че звук жоқ секілді ше
-12. > дұрыс секілді бәрі шығарып даыйындап берші теза рада ридмимен бірге а то ноут қатып кетті ше
+> Written with AI after the build, from my messages and the decisions we made in the dialogue.
+> My original messages, word for word, are below it.
 
-In English, in short: look at this new task; we have a design style and fonts, but we need an idea; give me a list of
-ideas; what is the one about Almaty; can you show how it looks; make it in three languages; make it more realistic; make
-it 3D; add something interesting besides the tune; yes, build it fully; it seems there is no sound; it looks right,
-release it with a README.
+**Role.** Act as a senior creative developer, sound designer and game designer. Build a complete React application, not a demo.
+
+**Vision.** Almaty is a city you can recognise with your eyes closed: the wind of Shymbulak, skates on Medeu, the hum of the Green Bazaar, a train under the ground. Turn this feeling into an experience. The player becomes a golden eagle above the real Almaty, hunts for places *by ear*, collects their sounds and composes the tune of their own city.
+
+**1. A real city.** Do not draw an imaginary Almaty. Use open data without API keys: the true relief of the Alatau, OpenStreetMap buildings and streets, a satellite image. Calculate the position of the sun for Almaty and today's date. At night, light up windows and streets. Move the snow line with the season. Show the live temperature and PM2.5.
+
+**2. A living eagle.** Build the golden eagle in code, feather by feather, with no model files. It soars, flaps, banks into turns and folds its wings when it speeds up. Steering must work with a keyboard, a mouse and a finger. A slow computer must not turn the flight into slow motion.
+
+**3. Sound as the main mechanic.** Hide nine places. Each has its own voice, louder as you approach and heard from the side where it really is. Synthesise every sound in code with the Web Audio API and use no audio files: plucked strings with the Karplus-Strong algorithm for the dombra, filtered noise and oscillators for wind, river, metro, bazaar, skates and birds. The flight must never be silent.
+
+**4. A reason to keep playing.** A found place gives its sound, a checked fact and a golden beam. Add a journal, eight badges, four ready mixes, rain and snow, a mixer, a postcard with a real picture of the flight, and a link that carries the whole mix without a server.
+
+**5. Design.** Deep brand green, dark glass panels, large confident typography, few words. The city is the hero and the interface stays quiet. Use a font with an open licence that supports Kazakh.
+
+**6. For everyone.** Kazakh, Russian and English. Phones from 320 px, portrait and landscape. Keyboard access, screen reader labels, reduced motion. Progress is saved in the browser.
+
+**7. Engineering.** React 19 and Vite. Keep the flight model independent of React and of the map. No backend, no API keys, no tracking. Credit every data source.
+
+**8. Done means:**
+- the flight is smooth on an ordinary laptop, and the picture softens by itself on a slower one;
+- nothing is cut off in any of the three languages;
+- no weather server, no map, no WebGL, a broken link or damaged saved data never crash the app;
+- sound starts only after the player presses Start, and mute is truly silent.
+
+### My exact prompts
+
+The project was made in a dialogue. These are the messages that shaped it, word for word and in order, with corrected spelling and a translation. The Almaty sound map was idea number 9 in a list suggested by the AI. The eagle game was its answer to my message 9.
+
+| # | Word for word | Corrected | English |
+|---|---|---|---|
+| 1 | не дейді, бұл жаңа задача ше | Бұл жаңа тапсырмада не делінген? | What does this new assignment ask for? (with a screenshot) |
+| 2 | Бізде дзайн стиль штрифтар бар сапалайн және жүз қырықтың. Ал сайтқа идеяны ойластыру креек деп ойлаймын ше | Бізде Sapaline мен JUZ40-тың дизайн стилі мен шрифттері бар. Ал сайттың идеясын ойластыру керек деп ойлаймын. | We have the design style and fonts of Sapaline and JUZ40. I think we need an idea for the site. |
+| 3 | Идеялар ұсыншы маған тізімін | Маған идеялардың тізімін ұсыншы. | Give me a list of ideas. |
+| 4 | алматы туралы не сайт ол | Алматы туралы сайт қандай болады? | What is the site about Almaty? |
+| 5 | визуалын көрсете аласың ба | Визуалын көрсете аласың ба? | Can you show me how it would look? |
+| 6 | үш тілде істе окей | Үш тілде жаса, жарай ма? | Make it in three languages, okay? |
+| 7 | шынайы ете түсу керек деп ойлаймын | Шынайырақ ету керек деп ойлаймын. | I think it should be more realistic. |
+| 8 | три д қылып | 3D қылып жаса. | Make it 3D. |
+| 9 | Әуеннен де басқа қызық зат қосу керек секілді ше | Әуеннен бөлек тағы бір қызық нәрсе қосу керек сияқты. | Besides the tune, it needs something else interesting. |
+| 10 | Иә, толық жаса | Иә, толық жаса. | Yes, build it fully. |
+| 11 | че звук жоқ секілді ше | Дыбысы жоқ сияқты ғой. | There seems to be no sound. |
+| 12 | дұрыс секілді бәрі шығарып даыйындап берші теза рада ридмимен бірге а то ноут қатып кетті ше | Бәрі дұрыс сияқты. README-мен бірге тез арада шығарып, дайындап берші, ноут қатып қалды. | It all looks right. Please release it quickly with the README, my laptop froze. |
 
 ## Data and licences
 
